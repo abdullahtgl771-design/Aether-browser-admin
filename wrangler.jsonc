@@ -12,13 +12,13 @@
     {
       "binding": "DB",
       "database_name": "aether-browser-admin",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "73f743e8-eb12-4b95-8066-11ff3ecb0c98",
       "migrations_dir": "migrations"
     }
   ],
   "vars": {
     "TEAM_DOMAIN": "https://YOUR-TEAM.cloudflareaccess.com",
     "ACCESS_AUD": "REPLACE_WITH_ACCESS_APPLICATION_AUD",
-    "ADMIN_EMAILS": "YOUR_EMAIL@example.com"
+    "ADMIN_EMAILS": "abdullahtgl771@gmail.com"
   }
 }
