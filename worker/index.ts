@@ -187,6 +187,23 @@ async function handleAdmin(request: Request, env: Env, user: AdminIdentity, url:
   }
   return fail("Admin endpoint not found", 404);
 }
+async function handleTelemetry(request: Request, env: Env): Promise<Response> {
+  try {
+    const body = await readBody(request);
+    const deviceId = typeof body.device_id === "string" ? body.device_id : "";
+    const eventType = typeof body.event_type === "string" ? body.event_type : "";
+    const appVersion = typeof body.app_version === "string" ? body.app_version.slice(0, 32) : "";
+    const platform = typeof body.platform === "string" ? body.platform.slice(0, 24) : "Android";
+    const allowedEvents = new Set(["app_open", "remote_config_applied", "maintenance_shown"]);
+    if (!/^[a-f0-9-]{36}$/i.test(deviceId) || !allowedEvents.has(eventType)) return fail("Invalid telemetry event", 400);
+    await env.DB.prepare("INSERT INTO telemetry_events (id, device_id, event_type, app_version, platform) VALUES (?, ?, ?, ?, ?)")
+      .bind(crypto.randomUUID(), deviceId, eventType, appVersion, platform).run();
+    return json({ ok: true }, 202);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    return fail(message === "Request body is too large" ? message : "Unable to accept telemetry", message === "Request body is too large" ? 413 : 400);
+  }
+}
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -195,6 +212,10 @@ export default {
         await env.DB.prepare("SELECT 1").first();
         return json({ ok: true, database: "connected" });
       } catch { return fail("Database unavailable", 503); }
+    }
+    if (url.pathname === "/api/telemetry") {
+      if (request.method !== "POST") return fail("Method not allowed", 405);
+      return handleTelemetry(request, env);
     }
     if (url.pathname === "/api/public/config") {
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: publicHeaders });
