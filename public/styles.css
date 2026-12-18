@@ -97,3 +97,17 @@ h1{font-size:34px}.subheading{font-size:15px}
  .panel{padding:16px}
  .record-main h3{font-size:13px}.record-main p{font-size:12px}
 }
+
+
+/* Keep the sign-in screen compact; admin workspace sizing must not affect it. */
+.auth-overlay{padding:16px}
+.auth-card{width:min(390px,100%);padding:30px 28px;border-radius:18px}
+.auth-card img{width:54px;height:54px;border-radius:15px;margin-bottom:18px}
+.auth-card h1{font-size:23px;line-height:1.2}
+.auth-card>p:not(.eyebrow){font-size:11px;line-height:1.55;margin:9px 0 17px}
+.auth-card .field-label{font-size:10px;margin:0 0 7px}
+.auth-card input[type=password]{height:auto;min-height:44px;padding:12px 13px;font-size:13px;margin:0 0 10px}
+.auth-card .button{min-height:40px;padding:0 14px;font-size:11px}
+.auth-card small{font-size:9px;margin-top:12px}
+#login-error{margin:0 0 10px;text-align:left;line-height:1.4}
+@media(max-width:720px){.auth-card{width:min(360px,100%);padding:26px 22px}.auth-card img{width:50px;height:50px;margin-bottom:16px}}
