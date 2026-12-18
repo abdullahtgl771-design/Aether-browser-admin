@@ -240,14 +240,8 @@ document.addEventListener("change", event => {
 document.addEventListener("click", event => {
   if (event.target.closest("#save-maintenance-message")) saveMaintenanceMessage();
 });
-$("#format-json").addEventListener("click", () => {
-  try { $("#remote-config").value = JSON.stringify(JSON.parse($("#remote-config").value), null, 2); $("#config-validation").textContent = "Valid JSON"; }
-  catch { $("#config-validation").textContent = "Invalid JSON"; }
-});
-$("#remote-config").addEventListener("input", () => {
-  try { JSON.parse($("#remote-config").value); $("#config-validation").textContent = "Valid JSON"; }
-  catch { $("#config-validation").textContent = "Invalid JSON"; }
-});
+// Legacy JSON editor was removed from the settings page.
+// Do not bind handlers to elements that no longer exist.
 $("#new-announcement").addEventListener("click", () => setModal("announcement"));
 $("#new-release").addEventListener("click", () => setModal("release"));
 $("#record-form").addEventListener("submit", submitRecord);
