@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Private control centre for Aether Browser.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icons/aether-icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/aether-icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Aether Admin</title>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Aether Admin home">
+        <img src="/icons/aether-icon-192.png" alt="" class="brand-icon">
+        <span class="brand-copy"><strong>AETHER</strong><small>ADMIN CONSOLE</small></span>
+      </a>
+      <div class="workspace"><span class="workspace-dot"></span><span>Browser workspace</span><span class="workspace-chevron">⌄</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span><span>Overview</span></button>
+        <button class="nav-item" data-page="controls"><span class="nav-icon">◈</span><span>Browser controls</span></button>
+        <button class="nav-item" data-page="announcements"><span class="nav-icon">◉</span><span>Announcements</span></button>
+        <button class="nav-item" data-page="releases"><span class="nav-icon">⇧</span><span>Releases</span></button>
+        <button class="nav-item" data-page="activity"><span class="nav-icon">↗</span><span>Activity log</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-note"><span class="secure-icon">⌑</span><div><strong>Private workspace</strong><small>Protected by Cloudflare Access</small></div></div>
+        <div class="profile-row"><div class="avatar" id="avatar">A</div><div class="profile-copy"><strong id="admin-email">Admin session</strong><small>Owner access</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><img src="/icons/aether-icon-192.png" alt=""><span>AETHER <b>ADMIN</b></span></div>
+        <div class="breadcrumbs"><span>Workspace</span><i>/</i><strong id="crumb">Overview</strong></div>
+        <div class="top-actions"><span class="live-pill"><span></span> SYSTEM LIVE</span><button class="icon-button" id="refresh-btn" aria-label="Refresh data" title="Refresh">↻</button><button class="user-chip" id="user-chip"><span class="avatar small">A</span><span id="user-short">Admin</span><span class="chevron">⌄</span></button></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="page-heading"><div><p class="eyebrow">CONTROL CENTRE <span>•</span> <span id="today-label">TODAY</span></p><h1>Good to see you.</h1><p class="subheading">Here's what's happening across Aether Browser.</p></div><div class="heading-actions"><span class="date-chip" id="date-chip">—</span><button class="button button-secondary" id="overview-refresh">↻ <span>Refresh</span></button></div></div>
+        <div class="notice-banner" id="setup-notice"><div class="notice-mark">i</div><div><strong>Waiting for browser telemetry</strong><p>The dashboard is ready. Live installs and activity will appear after Aether Browser is connected to this API.</p></div><button class="text-button" data-page="controls">Configure <span>→</span></button></div>
+        <div class="section-head"><div><h2>Performance snapshot</h2><p>Live data from connected browser clients</p></div><span class="muted-label">LAST 24 HOURS</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Active devices</span><span class="metric-icon purple">◉</span></div><div class="metric-value" id="active-devices">—</div><div class="metric-foot"><span class="neutral-tag">Awaiting data</span><span>Last 24 hours</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Total devices</span><span class="metric-icon blue">▣</span></div><div class="metric-value" id="total-devices">—</div><div class="metric-foot"><span class="neutral-tag">Awaiting data</span><span>All time</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Events received</span><span class="metric-icon green">⌁</span></div><div class="metric-value" id="events-today">—</div><div class="metric-foot"><span class="neutral-tag">Awaiting data</span><span>Last 24 hours</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Current release</span><span class="metric-icon amber">⇧</span></div><div class="metric-value version-value" id="current-version">Not set</div><div class="metric-foot"><span class="neutral-tag">Release channel</span><span id="release-status">No release published</span></div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>Usage activity</h3><p>Incoming browser events over the last 7 days</p></div><span class="chart-legend"><i></i> Events</span></div><div class="chart-area" id="activity-chart"><div class="empty-chart"><span class="empty-icon">⌁</span><strong>No activity yet</strong><small>Connect Aether Browser to start seeing usage.</small></div></div><div class="chart-axis"><span>7 days ago</span><span>Today</span></div></article>
+          <article class="panel status-panel"><div class="panel-heading"><div><h3>System status</h3><p>Admin services and browser controls</p></div><span class="status-indicator"><i></i> Operational</span></div><div class="status-row"><div class="status-symbol">◈</div><div><strong>Admin API</strong><small>Authenticated and responding</small></div><span class="status-ok">Healthy</span></div><div class="status-row"><div class="status-symbol">▤</div><div><strong>Database</strong><small id="database-status">Checking connection</small></div><span class="status-ok" id="database-health">Checking</span></div><div class="status-row"><div class="status-symbol">◉</div><div><strong>Maintenance mode</strong><small id="maintenance-summary">Currently disabled</small></div><span class="status-ok" id="maintenance-health">Off</span></div><button class="panel-link" data-page="controls">Manage browser controls <span>→</span></button></article>
+        </div>
+        <div class="content-grid lower-grid"><article class="panel"><div class="panel-heading"><div><h3>Latest announcement</h3><p>What your users currently see</p></div><button class="subtle-action" data-page="announcements">Manage →</button></div><div id="latest-announcement" class="empty-inline">No active announcement published.</div></article><article class="panel"><div class="panel-heading"><div><h3>Quick actions</h3><p>Common admin tasks</p></div></div><div class="quick-actions"><button data-page="controls"><span>◈</span><b>Browser controls</b><small>Maintenance & config</small></button><button data-page="announcements"><span>◉</span><b>New announcement</b><small>Publish a message</small></button><button data-page="releases"><span>⇧</span><b>Publish release</b><small>Version & download</small></button></div></article></div>
+      </section>
+
+      <section class="page" id="page-controls">
+        <div class="page-heading"><div><p class="eyebrow">REMOTE MANAGEMENT</p><h1>Browser controls</h1><p class="subheading">Manage the settings Aether Browser reads from the cloud.</p></div><button class="button button-primary" id="save-controls">Save changes <span>→</span></button></div>
+        <div class="controls-grid">
+          <article class="panel control-panel"><div class="panel-heading"><div><h3>Maintenance mode</h3><p>Temporarily restrict the connected browser experience.</p></div><span class="control-badge" id="maintenance-badge">DISABLED</span></div><div class="maintenance-box"><div class="maintenance-copy"><strong>Enable maintenance mode</strong><p>Turn this on when Aether Browser needs planned downtime. The browser must implement the public config check to act on it.</p></div><label class="switch"><input type="checkbox" id="maintenance-toggle"><span></span></label></div><label class="field-label" for="maintenance-message">Maintenance message</label><textarea id="maintenance-message" rows="3" maxlength="280" placeholder="Tell users what's happening…"></textarea><p class="field-hint">Shown by connected browser clients while maintenance mode is active.</p></article>
+          <article class="panel control-panel"><div class="panel-heading"><div><h3>Remote configuration</h3><p>Feature flags and values fetched by the browser app.</p></div><span class="control-badge violet">JSON</span></div><label class="field-label" for="remote-config">Configuration document</label><textarea class="code-input" id="remote-config" rows="11" spellcheck="false"></textarea><p class="field-hint">Valid JSON only. Keep keys aligned with the browser app's integration.</p><div class="config-presets"><button class="text-button" id="format-json">Format JSON</button><span id="config-validation">Ready to edit</span></div></article>
+        </div>
+        <div class="panel info-panel"><span class="info-symbol">i</span><div><strong>Remote controls need browser-side support</strong><p>Saving here updates the cloud configuration. Existing Aether Browser builds won't react until they fetch the public config endpoint and implement each setting.</p><a href="/BROWSER-INTEGRATION.md" target="_blank" rel="noreferrer">Read integration guide ↗</a></div></div>
+      </section>
+
+      <section class="page" id="page-announcements">
+        <div class="page-heading"><div><p class="eyebrow">COMMUNICATION</p><h1>Announcements</h1><p class="subheading">Publish important updates to connected Aether Browser users.</p></div><button class="button button-primary" id="new-announcement">＋ New announcement</button></div>
+        <div class="announcement-callout"><span>◉</span><div><strong>One clear message, everywhere.</strong><p>Only active announcements are included in the public browser configuration.</p></div></div>
+        <div id="announcement-list" class="record-list"><div class="loading-row">Loading announcements…</div></div>
+      </section>
+
+      <section class="page" id="page-releases">
+        <div class="page-heading"><div><p class="eyebrow">DISTRIBUTION</p><h1>Release management</h1><p class="subheading">Keep version information and download links in one place.</p></div><button class="button button-primary" id="new-release">＋ Publish release</button></div>
+        <div class="release-summary panel"><div><span class="eyebrow">LATEST PUBLISHED VERSION</span><strong id="release-latest-version">Not published</strong><p id="release-latest-title">Publish your first Aether Browser release.</p></div><div class="release-symbol">⇧</div></div>
+        <div id="release-list" class="record-list"><div class="loading-row">Loading releases…</div></div>
+      </section>
+
+      <section class="page" id="page-activity">
+        <div class="page-heading"><div><p class="eyebrow">SECURITY & AUDIT</p><h1>Activity log</h1><p class="subheading">A traceable record of changes made in this admin console.</p></div><button class="button button-secondary" id="activity-refresh">↻ Refresh log</button></div>
+        <div class="panel table-panel"><div class="table-head"><div><h3>Recent actions</h3><p>Latest 50 admin actions</p></div><span class="control-badge">AUDIT TRAIL</span></div><div class="table-scroll"><table><thead><tr><th>Action</th><th>Details</th><th>Performed by</th><th>Time</th></tr></thead><tbody id="activity-rows"><tr><td colspan="4" class="table-empty">Loading activity…</td></tr></tbody></table></div></div>
+      </section>
+
+      <footer class="footer"><span> AETHER ADMIN <i>•</i> PRIVATE CONTROL CENTRE</span><span>Independent from Aether Browser app releases</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <dialog id="record-dialog" class="modal"><form method="dialog" id="record-form"><div class="modal-head"><div><p class="eyebrow" id="modal-eyebrow">NEW RECORD</p><h2 id="modal-title">Create announcement</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><div id="modal-fields"></div><div class="modal-actions"><button class="button button-secondary" value="cancel">Cancel</button><button class="button button-primary" id="modal-submit" value="default">Publish <span>→</span></button></div></form></dialog>
+  <div class="auth-overlay hidden" id="auth-overlay"><div class="auth-card"><img src="/icons/aether-icon-192.png" alt=""><p class="eyebrow">PRIVATE WORKSPACE</p><h1>Admin access required</h1><p>This control centre is protected by Cloudflare Access. Sign in with the owner account to continue.</p><button class="button button-primary" id="auth-retry">Continue to secure sign-in <span>→</span></button><small>If you're already signed in, refresh this page.</small></div></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
