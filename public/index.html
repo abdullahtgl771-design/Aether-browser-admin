@@ -60,12 +60,16 @@
       </section>
 
       <section class="page" id="page-controls">
-        <div class="page-heading"><div><p class="eyebrow">REMOTE MANAGEMENT</p><h1>Browser controls</h1><p class="subheading">Manage the settings Aether Browser reads from the cloud.</p></div><button class="button button-primary" id="save-controls">Save changes <span>→</span></button></div>
-        <div class="controls-grid">
-          <article class="panel control-panel"><div class="panel-heading"><div><h3>Maintenance mode</h3><p>Temporarily restrict the connected browser experience.</p></div><span class="control-badge" id="maintenance-badge">DISABLED</span></div><div class="maintenance-box"><div class="maintenance-copy"><strong>Enable maintenance mode</strong><p>Turn this on when Aether Browser needs planned downtime. The browser must implement the public config check to act on it.</p></div><label class="switch"><input type="checkbox" id="maintenance-toggle"><span></span></label></div><label class="field-label" for="maintenance-message">Maintenance message</label><textarea id="maintenance-message" rows="3" maxlength="280" placeholder="Tell users what's happening…"></textarea><p class="field-hint">Shown by connected browser clients while maintenance mode is active.</p></article>
-          <article class="panel control-panel"><div class="panel-heading"><div><h3>Remote configuration</h3><p>Feature flags and values fetched by the browser app.</p></div><span class="control-badge violet">JSON</span></div><label class="field-label" for="remote-config">Configuration document</label><textarea class="code-input" id="remote-config" rows="11" spellcheck="false"></textarea><p class="field-hint">Valid JSON only. Keep keys aligned with the browser app's integration.</p><div class="config-presets"><button class="text-button" id="format-json">Format JSON</button><span id="config-validation">Ready to edit</span></div></article>
+        <div class="page-heading"><div><p class="eyebrow">REMOTE MANAGEMENT</p><h1>Browser settings</h1><p class="subheading">Choose a setting to view and manage it.</p></div></div>
+        <div class="setting-workspace">
+          <div class="setting-list" id="setting-list" aria-label="Browser settings">
+            <div class="loading-row">Loading settings…</div>
+          </div>
+          <section class="setting-detail" id="setting-detail" aria-live="polite">
+            <div class="setting-empty"><span>◈</span><h2>Choose a setting</h2><p>Select an item from the list to see its controls.</p></div>
+          </section>
         </div>
-        <div class="panel info-panel"><span class="info-symbol">i</span><div><strong>Remote controls need browser-side support</strong><p>Saving here updates the cloud configuration. Existing Aether Browser builds won't react until they fetch the public config endpoint and implement each setting.</p><a href="/BROWSER-INTEGRATION.md" target="_blank" rel="noreferrer">Read integration guide ↗</a></div></div>
+        <div class="panel info-panel"><span class="info-symbol">i</span><div><strong>Changes sync to Aether Browser</strong><p>Browser checks for updated settings when it starts or returns to the foreground. Allow up to a minute for a change to appear.</p></div></div>
       </section>
 
       <section class="page" id="page-announcements">
