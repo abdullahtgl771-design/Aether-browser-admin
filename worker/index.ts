@@ -16,7 +16,7 @@ const json = (data: unknown, status = 200, headers: Record<string, string> = {})
     status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers }
   });
-const fail = (message: string, status = 400) => json({ error: message }, status);
+const fail = (message: string, status = 400, headers: Record<string, string> = {}) => json({ error: message }, status, headers);
 const publicHeaders = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, OPTIONS",
