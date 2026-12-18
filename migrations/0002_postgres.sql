@@ -6,3 +6,5 @@ CREATE TABLE IF NOT EXISTS telemetry_events(id BIGINT GENERATED ALWAYS AS IDENTI
 CREATE INDEX IF NOT EXISTS idx_telemetry_created ON telemetry_events(created_at); CREATE INDEX IF NOT EXISTS idx_telemetry_device ON telemetry_events(device_id,created_at);
 CREATE TABLE IF NOT EXISTS admin_audit(id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,actor_email TEXT NOT NULL,action VARCHAR(80) NOT NULL,detail VARCHAR(240),created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
 CREATE INDEX IF NOT EXISTS idx_audit_created ON admin_audit(created_at);
+CREATE TABLE IF NOT EXISTS admin_login_attempts(key_hash CHAR(64) NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE INDEX IF NOT EXISTS idx_admin_login_attempts ON admin_login_attempts(key_hash,created_at);
