@@ -1,52 +1,10 @@
-CREATE TABLE IF NOT EXISTS settings (
-  key TEXT PRIMARY KEY,
-  value TEXT NOT NULL,
-  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
-
-INSERT OR IGNORE INTO settings (key, value) VALUES
-  ('maintenance_mode', 'false'),
-  ('maintenance_message', 'Aether Browser is temporarily under maintenance. Please try again soon.'),
-  ('remote_config', '{"homepage_discover":true,"homepage_shortcuts":true,"force_update":false}');
-
-CREATE TABLE IF NOT EXISTS announcements (
-  id TEXT PRIMARY KEY,
-  title TEXT NOT NULL,
-  body TEXT NOT NULL,
-  active INTEGER NOT NULL DEFAULT 1,
-  created_at TEXT NOT NULL DEFAULT (datetime('now')),
-  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
-
-CREATE TABLE IF NOT EXISTS releases (
-  id TEXT PRIMARY KEY,
-  version TEXT NOT NULL,
-  title TEXT NOT NULL,
-  notes TEXT NOT NULL,
-  download_url TEXT NOT NULL,
-  min_supported_version TEXT,
-  published INTEGER NOT NULL DEFAULT 1,
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
-
-CREATE TABLE IF NOT EXISTS telemetry_events (
-  id TEXT PRIMARY KEY,
-  device_id TEXT NOT NULL,
-  event_type TEXT NOT NULL,
-  app_version TEXT,
-  platform TEXT,
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
-
-CREATE INDEX IF NOT EXISTS idx_telemetry_created ON telemetry_events(created_at);
-CREATE INDEX IF NOT EXISTS idx_telemetry_device ON telemetry_events(device_id, created_at);
-
-CREATE TABLE IF NOT EXISTS admin_audit (
-  id TEXT PRIMARY KEY,
-  actor_email TEXT NOT NULL,
-  action TEXT NOT NULL,
-  detail TEXT,
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
-
+CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL,updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+INSERT INTO settings(key,value) VALUES('maintenance_mode','false'),('maintenance_message','Aether Browser is temporarily under maintenance. Please try again soon.'),('remote_config','{"homepage_discover":true,"homepage_shortcuts":true,"force_update":false}') ON CONFLICT(key) DO NOTHING;
+CREATE TABLE IF NOT EXISTS announcements(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),title VARCHAR(90) NOT NULL,body VARCHAR(600) NOT NULL,active BOOLEAN NOT NULL DEFAULT TRUE,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS releases(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),version VARCHAR(32) NOT NULL,title VARCHAR(90) NOT NULL,notes VARCHAR(2000) NOT NULL,download_url TEXT NOT NULL,min_supported_version VARCHAR(32),published BOOLEAN NOT NULL DEFAULT TRUE,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS telemetry_events(id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,device_id VARCHAR(36) NOT NULL,event_type VARCHAR(40) NOT NULL,app_version VARCHAR(32),platform VARCHAR(24),created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE INDEX IF NOT EXISTS idx_telemetry_created ON telemetry_events(created_at); CREATE INDEX IF NOT EXISTS idx_telemetry_device ON telemetry_events(device_id,created_at);
+CREATE TABLE IF NOT EXISTS admin_audit(id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,actor_email TEXT NOT NULL,action VARCHAR(80) NOT NULL,detail VARCHAR(240),created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
 CREATE INDEX IF NOT EXISTS idx_audit_created ON admin_audit(created_at);
+CREATE TABLE IF NOT EXISTS admin_login_attempts(key_hash CHAR(64) NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE INDEX IF NOT EXISTS idx_admin_login_attempts ON admin_login_attempts(key_hash,created_at);
