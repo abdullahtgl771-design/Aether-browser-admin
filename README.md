@@ -20,7 +20,7 @@ A private, installable OLED-dark control centre for Aether Browser.
 
 ## Setup
 1. Install the Neon integration from the Vercel Marketplace and connect it to the `aether-admin` project. Choose the free plan; no paid tier is required.
-2. Run `migrations/0002_postgres.sql` in the Neon SQL editor connected to the production database.
+2. Run `migrations/0001_initial.sql` in the Neon SQL editor connected to the production database.
 3. In Vercel Project Settings → Environment Variables, set:
    - `ADMIN_PASSWORD`: a strong password of at least 16 characters.
    - `SESSION_SECRET`: a random secret of at least 32 bytes.
