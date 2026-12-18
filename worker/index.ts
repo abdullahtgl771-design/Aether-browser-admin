@@ -1,5 +1,14 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
+interface D1Result<T = Record<string, unknown>> { results?: T[]; meta: { changes: number }; }
+interface D1Statement {
+  bind(...values: unknown[]): D1Statement;
+  all<T = Record<string, unknown>>(): Promise<D1Result<T>>;
+  first<T = Record<string, unknown>>(): Promise<T | null>;
+  run(): Promise<D1Result>;
+}
+interface D1Database { prepare(query: string): D1Statement; }
+interface Fetcher { fetch(request: Request): Promise<Response>; }
 interface Env {
   DB: D1Database;
   ASSETS: Fetcher;
