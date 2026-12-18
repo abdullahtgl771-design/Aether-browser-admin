@@ -1,48 +1,39 @@
 # Aether Admin
 
-A private, installable OLED-dark control centre for Aether Browser. This is a separate project and can be updated independently from the Android browser app.
+A private, installable OLED-dark control centre for Aether Browser.
 
-## What is included
-- Responsive PWA dashboard with the Aether Browser launcher icon and **Admin** install label.
-- Overview for real browser telemetry, system state, latest announcement and release.
-- Maintenance mode and remote configuration editor.
+## Features
+- Responsive PWA dashboard with Aether Browser branding and an Admin install label.
+- Live overview based on consented, privacy-minimal browser telemetry.
+- Maintenance mode and allowlisted remote configuration.
 - Announcement publishing and release management.
 - Admin audit log.
-- Cloudflare Worker API, D1 schema and Cloudflare Access authentication.
-- Public, read-only browser configuration endpoint at /api/public/config.
-
-> Analytics intentionally show zero/empty states until Aether Browser is integrated. Remote controls do not affect an already-installed browser build until that build reads the public config endpoint and implements the relevant setting.
+- Password-protected Vercel Functions API with secure HTTP-only sessions.
+- Neon Postgres provisioned through the Vercel Marketplace.
+- Public read-only browser configuration endpoint at `/api/public/config`.
 
 ## Stack
-- Cloudflare Workers + Workers Static Assets
-- Cloudflare D1
-- Cloudflare Access for owner-only sign-in
-- TypeScript Worker + jose
+- Vercel hosting and Node.js Functions
+- Neon Postgres via the Vercel Marketplace
 - Vanilla HTML/CSS/JavaScript PWA
+- HMAC-signed, expiring session cookie; same-origin mutation checks
 
-## Cloudflare setup
+## Setup
+1. Install the Neon integration from the Vercel Marketplace and connect it to the `aether-admin` project. Choose the free plan; no paid tier is required.
+2. Run `migrations/0002_postgres.sql` in the Neon SQL editor connected to the production database.
+3. In Vercel Project Settings → Environment Variables, set:
+   - `ADMIN_PASSWORD`: a strong password of at least 16 characters.
+   - `SESSION_SECRET`: a random secret of at least 32 bytes.
+   - `ADMIN_EMAIL`: optional display identity for the audit log.
+   Ensure the secret variables are added to Production, Preview and Development as appropriate.
+4. Redeploy the project.
+5. Verify `/api/health` returns `{ "ok": true, "database": "connected" }`, then sign in at the production domain.
 
-1. Create a D1 database named **aether-browser-admin** in the Cloudflare dashboard.
-2. Apply the SQL in migrations/0001_initial.sql to that database.
-3. Update wrangler.jsonc:
-   - Replace database_id with the D1 database ID.
-   - Set TEAM_DOMAIN to your Cloudflare Access team domain.
-   - Set ACCESS_AUD to the Access application's audience tag.
-   - Set ADMIN_EMAILS to the exact owner email(s), comma-separated.
-4. Create a Cloudflare Access self-hosted application for the admin hostname. Add an Allow policy for only the owner email(s). Protect the full hostname, including the Worker API.
-5. Connect this GitHub repository to Cloudflare Workers Builds, or deploy from a trusted local environment with the Wrangler configuration in this repository.
-6. Install dependencies and deploy:
-   - npm install
-   - npx wrangler deploy
-7. Confirm /api/health reports database connected, then open the protected admin hostname.
+Never commit passwords, session secrets or database URLs. Keep all secrets in Vercel encrypted environment variables.
 
-Do not commit Access tokens, passwords, API keys, .dev.vars or environment-specific secrets. The Access audience and team domain are configuration values; the allowlist should contain only trusted administrator addresses.
+## Browser connection
+Aether Browser calls the public `/api/public/config` endpoint on startup and resume. The browser applies only explicitly supported settings, displays maintenance notices, and surfaces new announcements/releases. Anonymous telemetry is disabled by default and can only be sent after the user opts in. It contains a random app-scoped device ID and an allowlisted event type, app version and platform—never browsing history, URLs, search queries or page content.
 
 ## Local checks
-- npm install
-- npm run check
-
-For local Worker development, configure the D1 binding and Access test identity in a local-only environment. Never add a development bypass to production authentication.
-
-## Browser integration
-See public/BROWSER-INTEGRATION.md for the API contract and the remaining Aether Browser changes required before remote controls and analytics become live.
+- `npm install`
+- `npm run check`
