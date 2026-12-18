@@ -47,7 +47,7 @@ async function loadOverview() {
     $("#release-status").textContent = release ? "Published " + dateLabel(release.created_at) : "No release published";
     $("#release-latest-version").textContent = release?.version || "Not published";
     $("#release-latest-title").textContent = release?.title || "Publish your first Aether Browser release.";
-    $("#database-status").textContent = "D1 database connected";
+    $("#database-status").textContent = "Vercel Postgres connected";
     $("#database-health").textContent = "Healthy";
     $("#database-health").className = "status-ok";
     const maintenance = data.settings.maintenance_mode === "true";
@@ -185,13 +185,34 @@ $("#record-form").addEventListener("submit", submitRecord);
 $("#refresh-btn").addEventListener("click", () => { loadOverview(); if (state.page !== "overview") showPage(state.page); });
 $("#overview-refresh").addEventListener("click", loadOverview);
 $("#activity-refresh").addEventListener("click", loadActivity);
-$("#auth-retry").addEventListener("click", () => location.reload());
+$("#login-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("#login-submit");
+  const password = $("#login-password").value;
+  button.disabled = true;
+  button.textContent = "Signing in…";
+  try {
+    const result = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ password }) });
+    $("#login-password").value = "";
+    $("#auth-overlay").classList.add("hidden");
+    state.user = result.user;
+    await loadOverview();
+    toast("Welcome back");
+  } catch (error) {
+    $("#login-error").textContent = error.message || "Unable to sign in";
+    $("#login-error").classList.remove("hidden");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign in";
+  }
+});
+$("#login-password").addEventListener("input", () => $("#login-error").classList.add("hidden"));
 $("#date-chip").textContent = new Date().toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
 $("#today-label").textContent = new Date().toLocaleDateString([], { weekday: "long" }).toUpperCase();
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 async function start() {
   try {
-    const data = await api("/api/admin/me");
+    const data = await api("/api/auth/me");
     state.user = data.user;
     if (data.user?.email) {
       $("#admin-email").textContent = data.user.email;
